@@ -11,26 +11,26 @@
 import std;
 import os;
 import krb5 from "..";
-import entropy from "SorinS/entropygoose@v0.7.0";
-import net from "SorinS/netgoose@v0.7.0";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import sys from "SorinS/osgoose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import ntlm from "SorinS/ntlmgoose@v0.7.0";
-import ldap from "SorinS/ldapgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import sys from "SorinS/osgoose@v0.9.1";
+import ntlm from "SorinS/ntlmgoose@v0.9.1";
+import ldap from "SorinS/ldapgoose@v0.9.1";
 import krb5.crypto;
 import krb5.messages;
 import krb5.keytab;
 import krb5.pac;
 import krb5.claims;
-import krb5.ldap;
+import krb5.directory;
 
 // A vector by name from a "name|hex" file of krb5/test/vectors.
 fn vector(file: const u8[:], name: const u8[:]) -> u8[>..] {
     var text: u8[>..] = [];
     var out:  u8[>..] = [];
-    guard read_file(str(resource_dir(), "../../krb5/test/vectors/", file), text) else { print("read_pac: cannot read ", file); exit(1); }
+    guard read_file(str(resource_dir(), "../test/vectors/", file), text) else { print("read_pac: cannot read ", file); exit(1); }
     for line in split(text, '\n') {
         if !line.starts_with(str(name, "|")) { continue; }
         let h = line[name.len + 1..];

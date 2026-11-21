@@ -1,4 +1,4 @@
-// krb5.ldap without a directory: the SASL GSSAPI bind played through
+// krb5.directory without a directory: the SASL GSSAPI bind played through
 // with this test as the server (our acceptor answering, offering layers,
 // checking the client's choice), each layer; then LDAP traffic under the
 // integrity and confidentiality layers both ways; a refused bind; SIDs to
@@ -7,14 +7,14 @@
 import std;
 import os;
 import krb5 from "..";
-import entropy from "SorinS/entropygoose@v0.7.0";
-import net from "SorinS/netgoose@v0.7.0";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import sys from "SorinS/osgoose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import ntlm from "SorinS/ntlmgoose@v0.7.0";
-import ldap from "SorinS/ldapgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import sys from "SorinS/osgoose@v0.9.1";
+import ntlm from "SorinS/ntlmgoose@v0.9.1";
+import ldap from "SorinS/ldapgoose@v0.9.1";
 import krb5.crypto;
 import krb5.messages;
 import krb5.keytab;
@@ -22,7 +22,7 @@ import krb5.ccache;
 import krb5.service;
 import krb5.gssapi;
 import krb5.ndr;
-import krb5.ldap;
+import krb5.directory;
 import ldap.conn;
 import tv;
 

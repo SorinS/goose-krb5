@@ -32,7 +32,7 @@ import entropy;
 import crypto;
 import messages;
 import config;
-import net;
+import transport;
 import keytab;
 import ccache;
 import fast;
