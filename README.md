@@ -30,15 +30,15 @@ reading theirs. Only `krb5.transport`, the file functions and the tools do I/O.
 | `krb5.claims` | The PAC's claims (client and device): `decode_claims`, `pac_claims`, with MS-XCA's LZ77+Huffman decompression (`xpress_huff_decompress`) for the compressed ones |
 
 ```goose
-import krb5 from "SorinS/krb5goose@v0.9.1";
-import entropy from "SorinS/entropygoose@v0.9.1";   // krb5 needs it; the root declares it
-import net from "SorinS/netgoose@v0.9.1";
-import bignum from "SorinS/bigmongoose@v0.9.1";
-import asn1 from "SorinS/asn1goose@v0.9.1";
-import x509 from "SorinS/x509goose@v0.9.1";
-import sys from "SorinS/osgoose@v0.9.1";
-import ntlm from "SorinS/ntlmgoose@v0.9.1";
-import ldap from "SorinS/ldapgoose@v0.9.1";
+import krb5 from "SorinS/krb5goose@v0.9.4";
+import entropy from "SorinS/entropygoose@v0.9.4";   // krb5 needs it; the root declares it
+import net from "SorinS/netgoose@v0.9.4";
+import bignum from "SorinS/bigmongoose@v0.9.4";
+import asn1 from "SorinS/asn1goose@v0.9.4";
+import x509 from "SorinS/x509goose@v0.9.4";
+import sys from "SorinS/osgoose@v0.9.4";
+import ntlm from "SorinS/ntlmgoose@v0.9.4";
+import ldap from "SorinS/ldapgoose@v0.9.4";
 import krb5.config;
 import krb5.client;
 import krb5.keytab;

@@ -14,14 +14,14 @@
 
 import std;
 import krb5 from "..";
-import entropy from "SorinS/entropygoose@v0.9.1";
-import net from "SorinS/netgoose@v0.9.1";
-import bignum from "SorinS/bigmongoose@v0.9.1";
-import asn1 from "SorinS/asn1goose@v0.9.1";
-import x509 from "SorinS/x509goose@v0.9.1";
-import sys from "SorinS/osgoose@v0.9.1";
-import ntlm from "SorinS/ntlmgoose@v0.9.1";
-import ldap from "SorinS/ldapgoose@v0.9.1";
+import entropy from "SorinS/entropygoose@v0.9.4";
+import net from "SorinS/netgoose@v0.9.4";
+import bignum from "SorinS/bigmongoose@v0.9.4";
+import asn1 from "SorinS/asn1goose@v0.9.4";
+import x509 from "SorinS/x509goose@v0.9.4";
+import sys from "SorinS/osgoose@v0.9.4";
+import ntlm from "SorinS/ntlmgoose@v0.9.4";
+import ldap from "SorinS/ldapgoose@v0.9.4";
 import krb5.crypto;
 import krb5.messages;
 import krb5.pkinit;
@@ -269,7 +269,7 @@ fn kdc_reply(signer: const u8[:], kdc_value: const u8[:], nonce: u32, ctype: con
     asn1::put_bits(bits, kdc_value);
     asn1::put(body, asn1::ctx(0, true), bits);
     var n: u8[>..] = [];
-    asn1::put_i64(n, nonce as i64);
+    asn1::put_i64(n, nonce);
     asn1::put(body, asn1::ctx(1, true), n);
     var info: u8[>..] = [];
     asn1::put(info, asn1::SEQUENCE, body);
