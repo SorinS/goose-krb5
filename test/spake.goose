@@ -11,21 +11,19 @@
 
 import std;
 import krb5 from "..";
-import entropy from "SorinS/entropygoose@v0.9.5";
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import asn1 from "SorinS/asn1goose@v0.9.5";
-import x509 from "SorinS/x509goose@v0.9.5";
-import sys from "SorinS/osgoose@v0.9.5";
-import ntlm from "SorinS/ntlmgoose@v0.9.5";
-import ldap from "SorinS/ldapgoose@v0.9.5";
-import krb5.crypto;
+import crypto from "SorinS/goose-crypto@v0.9.6";
+import net from "SorinS/netgoose@v0.9.6";
+import sys from "SorinS/osgoose@v0.9.6";
+import ntlm from "SorinS/ntlmgoose@v0.9.6";
+import ldap from "SorinS/ldapgoose@v0.9.6";
+import krb5.krb5_crypto;
 import krb5.messages;
 import krb5.spake;
 import krb5.fast;
-import bignum.ec;
-import bignum.x25519;
-import bignum.ed25519;
+import crypto.bignum;
+import crypto.bignum.ec;
+import crypto.bignum.x25519;
+import crypto.bignum.ed25519;
 import tv;
 
 fn group_for(id: i64) -> krb5::SpakeGroup {

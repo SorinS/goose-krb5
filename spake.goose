@@ -31,18 +31,18 @@
 namespace krb5;
 
 import std;
-import asn1;
-import bignum;
-import bignum.ct;
-import bignum.mont;
-import bignum.ec;
-import bignum.x25519;
-import bignum.ed25519;
-import bignum.sha1;
-import bignum.sha256;
-import bignum.sha512;
-import entropy;
-import crypto;
+import crypto.asn1;
+import crypto.bignum;
+import crypto.bignum.ct;
+import crypto.bignum.mont;
+import crypto.bignum.ec;
+import crypto.bignum.x25519;
+import crypto.bignum.ed25519;
+import crypto.bignum.sha1;
+import crypto.bignum.sha256;
+import crypto.bignum.sha512;
+import os;
+import krb5_crypto;
 import messages;
 
 // A group: its number, its curve (edwards25519 or a NIST curve by bits),
@@ -185,7 +185,7 @@ fn spake_private(g: const SpakeGroup&) -> u8[>..] {
     var out: u8[>..] = [];
     if g.curve_bits == 255 {
         var r: u8[64] = [0; 64];
-        entropy::random_bytes(r[..]);
+        assert(::random_bytes(r[..]));
         var s = bignum::ed_reduce(r[..]);
         var carry: u8 = 0;
         for i in 32 {
@@ -200,7 +200,7 @@ fn spake_private(g: const SpakeGroup&) -> u8[>..] {
     out.resize(g.mult_len, 0);
     let top_bits = c.bits - 8 * (g.mult_len - 1);
     while true {
-        entropy::random_bytes(out[..]);
+        assert(::random_bytes(out[..]));
         out[0] = out[0] & (((1 << top_bits) - 1) as! u8);
         var k = bignum::ec_zero(c);
         bignum::limbs_from_be(k[..], out[..]);

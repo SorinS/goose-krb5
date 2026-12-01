@@ -24,8 +24,8 @@ namespace krb5;
 
 import std;
 import base64;
-import asn1;
-import crypto;
+import crypto.asn1;
+import krb5_crypto;
 import messages;
 import keytab;
 import ccache;

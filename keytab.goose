@@ -12,7 +12,7 @@ namespace krb5;
 
 import std;
 import os;
-import crypto;
+import krb5_crypto;
 import messages;
 import sys;
 

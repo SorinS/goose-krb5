@@ -16,14 +16,14 @@
 namespace krb5;
 
 import std;
-import asn1;
-import bignum;
-import bignum.md5;
-import bignum.rc4;
-import bignum.hmac;
-import bignum.ct;
-import entropy;
-import crypto;
+import crypto.asn1;
+import crypto.bignum;
+import crypto.bignum.md5;
+import crypto.bignum.rc4;
+import crypto.bignum.hmac;
+import crypto.bignum.ct;
+import os;
+import krb5_crypto;
 import messages;
 import keytab;
 import ccache;
@@ -517,7 +517,7 @@ fn rc4_seq(seq: u64, from_initiator: bool) -> u8[8] {
     return [(seq >> 24) as! u8, (seq >> 16) as! u8, (seq >> 8) as! u8, seq as! u8, d, d, d, d];
 }
 
-// The first 8 bytes of HMAC-MD5 over header and data (krb5.crypto's
+// The first 8 bytes of HMAC-MD5 over header and data (krb5.krb5_crypto's
 // HMAC-MD5 checksum, with the salt as its usage).
 fn rc4_cksum(key: Key, salt: i64, header: const u8[:], data: const u8[:]) -> u8[>..] {
     var d: u8[>..] = [];
@@ -610,7 +610,7 @@ fn rc4_wrap(ctx: GssContext&, msg: const u8[:], conf: bool, out: u8[>..]&) -> i6
     let header: u8[8] = [0x02, 0x01, 0x11, 0x00, s, s2, 0xff, 0xff];
     let seq = rc4_seq(ctx.send_seq, ctx.initiator);
     var data: u8[>..] = [0; 8];
-    entropy::random_bytes(data);
+    assert(::random_bytes(data));
     data.append(msg);
     // One byte of padding, of value 1 (§7.3).
     data.push(1);

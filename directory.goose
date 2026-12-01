@@ -18,7 +18,7 @@ import std;
 import ldap;
 import ldap.conn;
 import ldap.filter;
-import crypto;
+import krb5_crypto;
 import messages;
 import ccache;
 import service;

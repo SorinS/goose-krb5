@@ -27,9 +27,8 @@ namespace krb5;
 
 import std;
 import os;
-import asn1;
-import entropy;
-import crypto;
+import crypto.asn1;
+import krb5_crypto;
 import messages;
 import config;
 import transport;
@@ -92,7 +91,7 @@ fn kdc_now(s: const Settings&) -> i64, i64 {
 // A nonce of 31 bits: some KDCs read nonces as signed.
 fn new_nonce() -> u32 {
     var b: u8[4] = [0; 4];
-    entropy::random_bytes(b);
+    assert(::random_bytes(b));
     let b0: u32 = b[0];
     let b1: u32 = b[1];
     let b2: u32 = b[2];

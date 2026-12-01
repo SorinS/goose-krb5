@@ -12,7 +12,7 @@ reading theirs. Only `krb5.transport`, the file functions and the tools do I/O.
 | Module | What |
 |---|---|
 | `krb5` | The protocol's numbers (encryption, checksum and pre-authentication types, key usages, flags, name types) and error codes, with their names and texts: `error_text` |
-| `krb5.crypto` | Encryption types (RFC 3961, 3962, 4757, 6803, 8009): des3-cbc-sha1-kd, aes128/256-cts-hmac-sha1-96, aes128-cts-hmac-sha256-128, aes256-cts-hmac-sha384-192, rc4-hmac, camellia128/256-cts-cmac: `string_to_key`, `encrypt`, `decrypt`, `checksum`, `verify_checksum`, `prf`, `prf_plus`, `fx_cf2` (RFC 6113's KRB-FX-CF2), `random_key`, n-fold, DK/DR, KDF-HMAC-SHA2, KDF-FEEDBACK-CMAC, CTS over AES or Camellia |
+| `krb5.krb5_crypto` | Encryption types (RFC 3961, 3962, 4757, 6803, 8009): des3-cbc-sha1-kd, aes128/256-cts-hmac-sha1-96, aes128-cts-hmac-sha256-128, aes256-cts-hmac-sha384-192, rc4-hmac, camellia128/256-cts-cmac: `string_to_key`, `encrypt`, `decrypt`, `checksum`, `verify_checksum`, `prf`, `prf_plus`, `fx_cf2` (RFC 6113's KRB-FX-CF2), `random_key`, n-fold, DK/DR, KDF-HMAC-SHA2, KDF-FEEDBACK-CMAC, CTS over AES or Camellia |
 | `krb5.messages` | Every message of RFC 4120 §5 as a struct, decoded and encoded (DER out, DER and BER's long lengths in): tickets, AS/TGS-REQ and REP and their encrypted parts, AP-REQ, Authenticator, AP-REP, KRB-SAFE, KRB-PRIV, KRB-CRED, KRB-ERROR, PA-ENC-TS-ENC, ETYPE-INFO(2), TYPED-DATA; FAST's (RFC 6113): PA-FX-FAST request and reply, KrbFastArmor, KrbFastReq, KrbFastResponse, KrbFastFinished; principal names |
 | `krb5.keytab` | MIT keytabs (versions 1 and 2, holes, 32-bit key versions): `keytab_load`, `keytab_save_private`, `keytab_key`, `keytab_entries_from_password` (ktutil's addent) |
 | `krb5.ccache` | MIT FILE credential caches (versions 1 to 4, configuration entries): `ccache_load`, `ccache_save` (0600), `ccache_find`, `ccache_add`, `ccache_config`, `ccache_with_config`, `default_ccache_name` |
@@ -30,15 +30,12 @@ reading theirs. Only `krb5.transport`, the file functions and the tools do I/O.
 | `krb5.claims` | The PAC's claims (client and device): `decode_claims`, `pac_claims`, with MS-XCA's LZ77+Huffman decompression (`xpress_huff_decompress`) for the compressed ones |
 
 ```goose
-import krb5 from "SorinS/krb5goose@v0.9.5";
-import entropy from "SorinS/entropygoose@v0.9.5";   // krb5 needs it; the root declares it
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import asn1 from "SorinS/asn1goose@v0.9.5";
-import x509 from "SorinS/x509goose@v0.9.5";
-import sys from "SorinS/osgoose@v0.9.5";
-import ntlm from "SorinS/ntlmgoose@v0.9.5";
-import ldap from "SorinS/ldapgoose@v0.9.5";
+import krb5 from "SorinS/krb5goose@v0.9.6";
+import crypto from "SorinS/goose-crypto@v0.9.6";   // krb5 needs it; the root declares it
+import net from "SorinS/netgoose@v0.9.6";
+import sys from "SorinS/osgoose@v0.9.6";
+import ntlm from "SorinS/ntlmgoose@v0.9.6";
+import ldap from "SorinS/ldapgoose@v0.9.6";
 import krb5.config;
 import krb5.client;
 import krb5.keytab;

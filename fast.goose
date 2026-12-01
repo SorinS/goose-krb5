@@ -20,8 +20,8 @@
 namespace krb5;
 
 import std;
-import asn1;
-import crypto;
+import crypto.asn1;
+import krb5_crypto;
 import messages;
 import ccache;
 
