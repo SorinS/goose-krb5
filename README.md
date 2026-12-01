@@ -31,7 +31,7 @@ reading theirs. Only `krb5.transport`, the file functions and the tools do I/O.
 
 ```goose
 import krb5 from "SorinS/krb5goose@v0.9.6";
-import crypto from "SorinS/goose-crypto@v0.9.6";   // krb5 needs it; the root declares it
+import crypto from "SorinS/goose-crypto@v0.9.8";   // krb5 needs it; the root declares it
 import net from "SorinS/netgoose@v0.9.6";
 import sys from "SorinS/osgoose@v0.9.6";
 import ntlm from "SorinS/ntlmgoose@v0.9.6";
