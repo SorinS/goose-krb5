@@ -12,10 +12,10 @@
 import std;
 import krb5 from "..";
 import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/netgoose@v0.9.6";
-import sys from "SorinS/osgoose@v0.9.6";
-import ntlm from "SorinS/ntlmgoose@v0.9.6";
-import ldap from "SorinS/ldapgoose@v0.9.6";
+import net from "SorinS/netgoose@v0.9.8";
+import sys from "SorinS/osgoose@v0.9.8";
+import ntlm from "SorinS/ntlmgoose@v0.9.8";
+import ldap from "SorinS/ldapgoose@v0.9.8";
 import krb5.krb5_crypto;
 import krb5.messages;
 import krb5.spake;
