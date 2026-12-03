@@ -30,12 +30,12 @@ reading theirs. Only `krb5.transport`, the file functions and the tools do I/O.
 | `krb5.claims` | The PAC's claims (client and device): `decode_claims`, `pac_claims`, with MS-XCA's LZ77+Huffman decompression (`xpress_huff_decompress`) for the compressed ones |
 
 ```goose
-import krb5 from "SorinS/krb5goose@v0.9.8";
+import krb5 from "SorinS/goose-krb5@v0.9.8";
 import crypto from "SorinS/goose-crypto@v0.9.8";   // krb5 needs it; the root declares it
-import net from "SorinS/netgoose@v0.9.8";
-import sys from "SorinS/osgoose@v0.9.8";
-import ntlm from "SorinS/ntlmgoose@v0.9.8";
-import ldap from "SorinS/ldapgoose@v0.9.8";
+import net from "SorinS/goose-net@v0.9.8";
+import sys from "SorinS/goose-os@v0.9.8";
+import ntlm from "SorinS/goose-ntlm@v0.9.8";
+import ldap from "SorinS/goose-ldap@v0.9.8";
 import krb5.config;
 import krb5.client;
 import krb5.keytab;
